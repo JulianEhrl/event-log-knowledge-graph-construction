@@ -1,0 +1,125 @@
+# Streamlit's own chrome, as far as it can be configured.
+#
+# "minimal" drops the Deploy button and the developer entries from the toolbar:
+# they are not ours, and nobody using this tool deploys from here. Anything
+# configurable belongs here rather than in the CSS of elkg/gui/steps/chrome.py,
+# which is fragile.
+[client]
+toolbarMode = "minimal"
+
+# Started from start.command / start.bat in a terminal, Streamlit would ask for
+# an e-mail address on the very first run and wait for an answer. Nobody using
+# the tool should have to type anything there, and nothing is sent home either.
+[server]
+showEmailPrompt = false
+# Only this machine. The tool loads files by path, so anyone who could reach it
+# over the network could read files from here; Streamlit's default is every
+# interface, and it even prints an "External URL".
+address = "localhost"
+# Serves static/ beside app.py under app/static/. The theme's fonts live there,
+# so the tool looks the same without a network connection.
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+# Streamlit forces a full garbage collection after every script run, i.e. on
+# every click. With a mapped graph in session state that is tens of millions
+# of Python objects to walk each time: about 0.5 s per 600 000 triples when
+# they are in RAM, minutes once macOS has compressed or swapped them out (a
+# mapped BPI 2012 froze the GUI on an 8 GB machine). Python's own automatic
+# collection still runs; only the extra one per click is dropped.
+[runner]
+postScriptGC = false
+
+# The look: a warm off-white ground without raised panels, hairlines instead of
+# boxes, softly rounded corners, and one dark petrol accent meant for the main
+# action and the current step. The drawings keep their own palette
+# (elkg/export/report.py); the petrol is darker than their control-flow blue,
+# so frame and content look related without being confused. What a theme
+# cannot express (spacing, the metrics, the step bar) is CSS in
+# elkg/gui/steps/chrome.py.
+[theme]
+base = "light"
+backgroundColor = "#fbfaf7"
+secondaryBackgroundColor = "#f2f0ea"  # input fields, code blocks
+textColor = "#171a1c"
+primaryColor = "#1f5166"
+borderColor = "#e4e0d8"
+# Fields, expanders and buttons; Streamlit derives the rest from it (the
+# column chips get half). 2 px looks sharp-edged.
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = false
+showSidebarBorder = true
+# IBM Plex Sans for text and headings, IBM Plex Mono for code (YARRRML,
+# Turtle, paths), all served from static/fonts so the tool works offline.
+font = "IBM Plex Sans, system-ui, sans-serif"
+headingFont = "IBM Plex Sans, system-ui, sans-serif"
+codeFont = "IBM Plex Mono, ui-monospace, Menlo, monospace"
+# h1 is the app's name, in the accent (chrome.py); h2 the heading of each
+# step (st.header), a size below it and well above the section marks. The
+# steps are h2, not h3, so screen readers find no skipped level; the sidebar's
+# h2 keeps its weight through chrome.py.
+headingFontSizes = ["1.875rem", "1.5rem", "1.5rem"]
+headingFontWeights = [600, 600, 600]
+# Colours of states, never of decoration. Information boxes and the current
+# step in the sidebar take the accent's family instead of Streamlit's blue;
+# red keeps Streamlit's default.
+greenColor = "#2c6b58"
+yellowColor = "#8a6420"
+yellowBackgroundColor = "#f6f0e3"
+yellowTextColor = "#8a6420"
+orangeColor = "#8a6420"
+orangeBackgroundColor = "#f6f0e3"
+orangeTextColor = "#8a6420"
+blueColor = "#1f5166"
+blueBackgroundColor = "#e6eef1"
+blueTextColor = "#1f5166"
+grayColor = "#6e6a63"
+grayTextColor = "#6e6a63"
+
+# The fonts, unchanged from IBM's npm packages, with their licence (SIL Open
+# Font License) beside them: @ibm/plex-sans 1.1.0 and @ibm/plex-mono 2.5.0,
+# fonts/complete/woff2. Streamlit 1.50 sets text in 400, 500, 600 and 700.
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Regular.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Medium.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-SemiBold.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Bold.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Italic.woff2"
+weight = 400
+style = "italic"
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/IBMPlexMono-Regular.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/IBMPlexMono-Medium.woff2"
+weight = 500
+
+# The sidebar stands on the same ground as the page; a hairline separates them
+# (showSidebarBorder above), not a tinted surface.
+[theme.sidebar]
+backgroundColor = "#fbfaf7"
+secondaryBackgroundColor = "#f2f0ea"

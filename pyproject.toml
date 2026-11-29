@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elkg"
+version = "1.0.0"
+description = "Event Log Knowledge Graph Construction: automated transformation of tabular event logs (XES/CSV) into Event Log Knowledge Graphs."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Julian Ehrl" }]
+dependencies = [
+    # 2.7.22.5 read XES time-zone offsets wrongly (BPI 2012: two hours off);
+    # requirements.txt pins the measured version exactly.
+    "pm4py>=2.7.23.8",
+    "pandas>=2.0",
+    "rdflib>=7.0",
+    "PyYAML>=6.0",
+    "streamlit>=1.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=4.0"]
+
+[tool.setuptools.packages.find]
+include = ["elkg*"]
+
+[tool.pytest.ini_options]
+# pythonpath = ["."] lets tests `import elkg` without an editable install.
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+    "rml: runs RMLMapper; needs Java, Node.js and `python -m elkg setup` (skipped otherwise)",
+]
+filterwarnings = [
+    # pm4py/pandas emit a lot of deprecation noise; keep test output readable.
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]

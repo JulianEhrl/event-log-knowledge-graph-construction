@@ -1,0 +1,152 @@
+<svg width="613pt" height="637pt"
+ viewBox="0.00 0.00 612.71 637.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 623)">
+<title>schema</title>
+<g id="node1" class="node">
+<title>case</title>
+<path fill="#2f729a" fill-opacity="0.101961" stroke="#2f729a" stroke-width="1.4" d="M67,-202C67,-202 37,-202 37,-202 31,-202 25,-196 25,-190 25,-190 25,-178 25,-178 25,-172 31,-166 37,-166 37,-166 67,-166 67,-166 73,-166 79,-172 79,-178 79,-178 79,-190 79,-190 79,-196 73,-202 67,-202"/>
+<text text-anchor="middle" x="52" y="-187.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#2f729a">Case</text>
+<text text-anchor="middle" x="52" y="-174.1" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#2f729a">13,087</text>
+</g>
+<g id="edge3" class="edge chain">
+<title>case&#45;&gt;case</title>
+<path fill="none" stroke="#2f729a" stroke-width="1.1" d="M37.7,-202.2C35.5,-211.5 40.3,-220 52,-220 60.4,-220 65.3,-215.6 66.5,-209.7"/>
+<polygon fill="#2f729a" stroke="#2f729a" stroke-width="1.1" points="68.6,-209.8 66.3,-203.8 64.4,-209.9 68.6,-209.8"/>
+<text text-anchor="start" x="1" y="-263.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#2f729a">↻ case → case that</text>
+<text text-anchor="start" x="17.79" y="-249.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#2f729a">starts next</text>
+<text text-anchor="start" x="6.96" y="-236.5" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#2f729a">elkg:caseFollows</text>
+<text text-anchor="start" x="25.83" y="-223.7" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#2f729a">13,086</text>
+</g>
+<g id="node2" class="node">
+<title>event</title>
+<path fill="#2f729a" fill-opacity="0.101961" stroke="#2f729a" stroke-width="1.4" d="M255.5,-251C255.5,-251 225.5,-251 225.5,-251 219.5,-251 213.5,-245 213.5,-239 213.5,-239 213.5,-227 213.5,-227 213.5,-221 219.5,-215 225.5,-215 225.5,-215 255.5,-215 255.5,-215 261.5,-215 267.5,-221 267.5,-227 267.5,-227 267.5,-239 267.5,-239 267.5,-245 261.5,-251 255.5,-251"/>
+<text text-anchor="middle" x="240.5" y="-236.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#2f729a">Event</text>
+<text text-anchor="middle" x="240.5" y="-223.1" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#2f729a">262,200</text>
+</g>
+<g id="edge1" class="edge">
+<title>case&#45;&gt;event</title>
+<path fill="none" stroke="#2f729a" stroke-width="1.1" d="M79.1,-202.3C84.8,-205.7 90.9,-208.8 97,-211 132.7,-224.1 176.2,-229.4 205.7,-231.6"/>
+<polygon fill="#2f729a" stroke="#2f729a" stroke-width="1.1" points="205.5,-233.6 211.6,-231.9 205.7,-229.4 205.5,-233.6"/>
+<text text-anchor="start" x="98" y="-243.21" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#2f729a">elkg:contains</text>
+<text text-anchor="start" x="107.37" y="-230.41" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#2f729a">262,200</text>
+</g>
+<g id="node6" class="node">
+<title>value</title>
+<path fill="none" stroke="#b03d6b" stroke-width="1.4" d="M571.9,-108C571.9,-108 461,-108 461,-108 455,-108 449,-102 449,-96 449,-96 449,-84 449,-84 449,-78 455,-72 461,-72 461,-72 571.9,-72 571.9,-72 577.9,-72 583.9,-78 583.9,-84 583.9,-84 583.9,-96 583.9,-96 583.9,-102 577.9,-108 571.9,-108"/>
+<text text-anchor="middle" x="516.45" y="-93.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#b03d6b">Attribute value</text>
+<text text-anchor="middle" x="516.45" y="-80.1" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#b03d6b">13,721 values · 3 columns</text>
+</g>
+<g id="edge12" class="edge">
+<title>case&#45;&gt;value</title>
+<path fill="none" stroke="#b03d6b" stroke-width="1.1" d="M79.4,-175.8C85.2,-174.1 91.3,-172.4 97,-171 216.5,-141.8 357.2,-116.4 441.3,-102.1"/>
+<polygon fill="#b03d6b" stroke="#b03d6b" stroke-width="1.1" points="441.5,-104.2 447.1,-101.2 440.8,-100.1 441.5,-104.2"/>
+<text text-anchor="start" x="184" y="-154.49" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#b03d6b">elkg:hasAttributeValue</text>
+</g>
+<g id="edge2" class="edge">
+<title>event&#45;&gt;case</title>
+<path fill="none" stroke="#2f729a" stroke-width="1.1" d="M220.1,-214.6C206,-202.6 185.9,-187.9 165,-181.4 139.7,-173.5 109.5,-174.8 86.8,-177.7"/>
+<polygon fill="#2f729a" stroke="#2f729a" stroke-width="1.1" points="86.8,-175.6 81.1,-178.5 87.3,-179.7 86.8,-175.6"/>
+<text text-anchor="start" x="100.5" y="-197.9" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#2f729a">elkg:hasCase</text>
+<text text-anchor="start" x="109.62" y="-185.1" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#2f729a">262,200</text>
+</g>
+<g id="edge4" class="edge chain">
+<title>event&#45;&gt;event</title>
+<path fill="none" stroke="#2f729a" stroke-width="1.1" d="M220.7,-251.2C217.6,-260.5 224.2,-269 240.5,-269 252.2,-269 258.9,-264.6 260.6,-258.7"/>
+<polygon fill="#2f729a" stroke="#2f729a" stroke-width="1.1" points="262.7,-258.7 260.4,-252.8 258.5,-258.9 262.7,-258.7"/>
+<text text-anchor="start" x="183.5" y="-312.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#2f729a">↻ event → next event</text>
+<text text-anchor="start" x="205.16" y="-298.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#2f729a">in the case</text>
+<text text-anchor="start" x="189.02" y="-285.5" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#2f729a">elkg:directlyFollows</text>
+<text text-anchor="start" x="201.39" y="-272.7" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#2f729a">up to 249,113</text>
+</g>
+<g id="node3" class="node">
+<title>activity</title>
+<path fill="none" stroke="#167a5f" stroke-width="1.4" d="M531.5,-537C531.5,-537 501.4,-537 501.4,-537 495.4,-537 489.4,-531 489.4,-525 489.4,-525 489.4,-513 489.4,-513 489.4,-507 495.4,-501 501.4,-501 501.4,-501 531.5,-501 531.5,-501 537.5,-501 543.5,-507 543.5,-513 543.5,-513 543.5,-525 543.5,-525 543.5,-531 537.5,-537 531.5,-537"/>
+<text text-anchor="middle" x="516.45" y="-522.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#167a5f">Activity</text>
+<text text-anchor="middle" x="516.45" y="-509.1" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#167a5f">24</text>
+</g>
+<g id="edge5" class="edge">
+<title>event&#45;&gt;activity</title>
+<path fill="none" stroke="#167a5f" stroke-width="1.1" d="M251.7,-251.2C265.1,-274.5 289.9,-315.5 316,-347 368.3,-410.2 385,-423.7 449,-475 459.6,-483.5 471.8,-491.9 482.8,-499.1"/>
+<polygon fill="#167a5f" stroke="#167a5f" stroke-width="1.1" points="481.5,-500.8 487.7,-502.2 483.8,-497.2 481.5,-500.8"/>
+<text text-anchor="start" x="332.5" y="-461.71" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#167a5f">elkg:hasActivity</text>
+</g>
+<g id="node4" class="node">
+<title>resource</title>
+<path fill="none" stroke="#ae5028" stroke-width="1.4" d="M533.6,-394C533.6,-394 499.4,-394 499.4,-394 493.4,-394 487.4,-388 487.4,-382 487.4,-382 487.4,-370 487.4,-370 487.4,-364 493.4,-358 499.4,-358 499.4,-358 533.6,-358 533.6,-358 539.6,-358 545.6,-364 545.6,-370 545.6,-370 545.6,-382 545.6,-382 545.6,-388 539.6,-394 533.6,-394"/>
+<text text-anchor="middle" x="516.45" y="-379.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#ae5028">Resource</text>
+<text text-anchor="middle" x="516.45" y="-366.1" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#ae5028">68</text>
+</g>
+<g id="edge7" class="edge">
+<title>event&#45;&gt;resource</title>
+<path fill="none" stroke="#ae5028" stroke-width="1.1" d="M267.8,-246.7C317.4,-272.6 425.1,-328.9 480.7,-357.9"/>
+<polygon fill="#ae5028" stroke="#ae5028" stroke-width="1.1" points="479.5,-359.6 485.8,-360.5 481.4,-355.9 479.5,-359.6"/>
+<text text-anchor="start" x="332.5" y="-333.45" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#ae5028">elkg:hasResource</text>
+</g>
+<g id="node5" class="node">
+<title>timestamp</title>
+<path fill="none" stroke="#8c6402" stroke-width="1.4" d="M537.8,-251C537.8,-251 495.1,-251 495.1,-251 489.1,-251 483.1,-245 483.1,-239 483.1,-239 483.1,-227 483.1,-227 483.1,-221 489.1,-215 495.1,-215 495.1,-215 537.8,-215 537.8,-215 543.8,-215 549.8,-221 549.8,-227 549.8,-227 549.8,-239 549.8,-239 549.8,-245 543.8,-251 537.8,-251"/>
+<text text-anchor="middle" x="516.45" y="-236.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#8c6402">Timestamp</text>
+<text text-anchor="middle" x="516.45" y="-223.1" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#8c6402">248,189</text>
+</g>
+<g id="edge9" class="edge">
+<title>event&#45;&gt;timestamp</title>
+<path fill="none" stroke="#8c6402" stroke-width="1.1" d="M267.8,-233C316,-233 418.8,-233 475.6,-233"/>
+<polygon fill="#8c6402" stroke="#8c6402" stroke-width="1.1" points="475.3,-235.1 481.3,-233 475.3,-230.9 475.3,-235.1"/>
+<text text-anchor="start" x="330" y="-236.7" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#8c6402">elkg:hasTimestamp</text>
+</g>
+<g id="edge11" class="edge">
+<title>event&#45;&gt;value</title>
+<path fill="none" stroke="#b03d6b" stroke-width="1.1" d="M267.8,-219.3C315.4,-194.4 416.3,-141.8 473.5,-111.9"/>
+<polygon fill="#b03d6b" stroke="#b03d6b" stroke-width="1.1" points="474.5,-113.8 478.8,-109.1 472.5,-110 474.5,-113.8"/>
+<text text-anchor="start" x="317" y="-194.45" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#b03d6b">elkg:hasAttributeValue</text>
+</g>
+<g id="edge6" class="edge chain">
+<title>activity&#45;&gt;activity</title>
+<path fill="none" stroke="#167a5f" stroke-width="1.1" d="M490.6,-537.1C486.6,-546.5 495.2,-555 516.5,-555 531.7,-555 540.5,-550.6 542.7,-544.7"/>
+<polygon fill="#167a5f" stroke="#167a5f" stroke-width="1.1" points="544.8,-544.7 542.4,-538.8 540.6,-544.9 544.8,-544.7"/>
+<text text-anchor="start" x="472.85" y="-598.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#167a5f">↻ next activity</text>
+<text text-anchor="start" x="474.52" y="-584.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#167a5f">(process map)</text>
+<text text-anchor="start" x="465.45" y="-571.5" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#167a5f">elkg:directlyFollows</text>
+<text text-anchor="start" x="477.82" y="-558.7" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#167a5f">up to 249,113</text>
+</g>
+<g id="edge8" class="edge chain">
+<title>resource&#45;&gt;resource</title>
+<path fill="none" stroke="#ae5028" stroke-width="1.1" d="M490.6,-394.1C486.6,-403.5 495.2,-412 516.5,-412 531.7,-412 540.5,-407.6 542.7,-401.7"/>
+<polygon fill="#ae5028" stroke="#ae5028" stroke-width="1.1" points="544.8,-401.7 542.4,-395.8 540.6,-401.9 544.8,-401.7"/>
+<text text-anchor="start" x="470.91" y="-455.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#ae5028">↻ next resource</text>
+<text text-anchor="start" x="480.77" y="-441.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#ae5028">(handover)</text>
+<text text-anchor="start" x="465.45" y="-428.5" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#ae5028">elkg:directlyFollows</text>
+<text text-anchor="start" x="477.82" y="-415.7" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#ae5028">up to 249,113</text>
+</g>
+<g id="edge10" class="edge chain">
+<title>timestamp&#45;&gt;timestamp</title>
+<path fill="none" stroke="#8c6402" stroke-width="1.1" d="M490.6,-251.2C486.6,-260.5 495.2,-269 516.5,-269 531.7,-269 540.5,-264.6 542.7,-258.7"/>
+<polygon fill="#8c6402" stroke="#8c6402" stroke-width="1.1" points="544.8,-258.7 542.4,-252.8 540.6,-258.9 544.8,-258.7"/>
+<text text-anchor="start" x="462.45" y="-312.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#8c6402">↻ next timestamp in</text>
+<text text-anchor="start" x="487.32" y="-298.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#8c6402">the case</text>
+<text text-anchor="start" x="466.04" y="-285.5" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#8c6402">elkg:directlyFollows</text>
+<text text-anchor="start" x="478.41" y="-272.7" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#8c6402">up to 249,113</text>
+</g>
+<g id="edge14" class="edge chain">
+<title>value&#45;&gt;value</title>
+<path fill="none" stroke="#b03d6b" stroke-width="1.1" d="M490.6,-108.2C486.6,-117.5 495.2,-126 516.5,-126 531.7,-126 540.5,-121.6 542.7,-115.7"/>
+<polygon fill="#b03d6b" stroke="#b03d6b" stroke-width="1.1" points="544.8,-115.7 542.4,-109.8 540.6,-115.9 544.8,-115.7"/>
+<text text-anchor="start" x="462.45" y="-169.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#b03d6b">↻ next value of the</text>
+<text text-anchor="start" x="485.92" y="-155.6" font-family="Helvetica,Arial,sans-serif" font-size="10.00" fill="#b03d6b">column</text>
+<text text-anchor="start" x="463.67" y="-142.5" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#b03d6b">elkg:directlyFollows</text>
+<text text-anchor="start" x="476.04" y="-129.7" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#b03d6b">up to 249,113</text>
+</g>
+<g id="node7" class="node">
+<title>attribute</title>
+<path fill="none" stroke="#b03d6b" stroke-width="1.4" d="M533,-36C533,-36 500,-36 500,-36 494,-36 488,-30 488,-24 488,-24 488,-12 488,-12 488,-6 494,0 500,0 500,0 533,0 533,0 539,0 545,-6 545,-12 545,-12 545,-24 545,-24 545,-30 539,-36 533,-36"/>
+<text text-anchor="middle" x="516.45" y="-21.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#b03d6b">Attribute</text>
+<text text-anchor="middle" x="516.45" y="-8.1" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#b03d6b">3</text>
+</g>
+<g id="edge13" class="edge">
+<title>value&#45;&gt;attribute</title>
+<path fill="none" stroke="#b03d6b" stroke-width="1.1" d="M516.5,-71.6C516.5,-63.1 516.5,-52.9 516.5,-43.6"/>
+<polygon fill="#b03d6b" stroke="#b03d6b" stroke-width="1.1" points="518.5,-43.8 516.5,-37.8 514.4,-43.8 518.5,-43.8"/>
+<text text-anchor="start" x="461.05" y="-51.3" font-family="Helvetica,Arial,sans-serif" font-size="9.00" fill="#b03d6b">elkg:attributeType</text>
+</g>
+</g>
+</svg>

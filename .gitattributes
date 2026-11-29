@@ -1,0 +1,4 @@
+# cmd.exe needs CRLF in batch files; the shell start scripts must stay LF.
+*.bat     text eol=crlf
+*.command text eol=lf
+*.sh      text eol=lf

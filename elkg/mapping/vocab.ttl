@@ -1,0 +1,209 @@
+@prefix elkg: <http://example.org/elkg/vocab#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# The ELKG vocabulary: the T-Box for the graphs this tool generates.
+#
+# It is deliberately lightweight: classes, properties, domains and ranges
+# where they are semantically meaningful, plus labels and comments. No further OWL axioms and no reasoner-based validation.
+#
+# Two rules run through the whole file:
+#
+#   1. One name, one range. Where a value appears both as a node and as a plain
+#      literal (depending on which building blocks a graph was given), the node
+#      form keeps the plain name and the literal form has its own. Both are
+#      declared here; this file does NOT change with the chosen blocks. They
+#      only select which form gets instantiated.
+#   2. Dataset columns are data, not vocabulary. A column, on the event or on
+#      the case, becomes an elkg:Attribute *instance* under the data base IRI,
+#      never a new class or predicate. That keeps this file identical for every
+#      dataset.
+#
+# Never merge this file into an exported graph: owl:Class and rdfs:domain would
+# themselves become nodes with hundreds of thousands of incoming edges and skew
+# every random walk over the data. Ship it *next to* the export instead.
+
+<http://example.org/elkg/vocab#>
+    a owl:Ontology ;
+    dcterms:title "ELKG: Event Log Knowledge Graph vocabulary" ;
+    rdfs:label "ELKG vocabulary" ;
+    rdfs:comment """Vocabulary for knowledge graphs built from tabular event
+        logs. Reuses standard terms only where the semantics match exactly and
+        the graph topology is unaffected: rdf:type, the XSD datatypes and
+        rdfs:label. Everything else is defined here, so that every generated
+        graph exposes the same core schema regardless of the source dataset.""" .
+
+# --- Classes ------------------------------------------------------------------
+
+elkg:Case a owl:Class ;
+    rdfs:label "Case" ;
+    rdfs:comment """One process instance, i.e. one trace of the log. Carries the
+        trace-level attributes and points to the events belonging to it.""" .
+
+elkg:Event a owl:Class ;
+    rdfs:label "Event" ;
+    rdfs:comment """One recorded event, i.e. one row of the event log. Modelled
+        as a node of its own rather than by its activity label, so that equal
+        labels in different cases do not merge.""" .
+
+elkg:Activity a owl:Class ;
+    rdfs:label "Activity" ;
+    rdfs:comment """An activity label. Usually one node per label, shared by every
+        event that executed it: because equal values are one node, the
+        directly-follows edges between activities aggregate into the process
+        map of the whole log. A graph built with one node per event gives each
+        event an activity node of its own instead, and a graph that keeps the
+        activity as a literal (elkg:activityValue) has no activity nodes.""" .
+
+elkg:Resource a owl:Class ;
+    rdfs:label "Resource" ;
+    rdfs:comment """Whoever or whatever executed an event: a person, a team, a
+        system. One node per resource, shared by its events, or one node per
+        event. Kept as a term of this vocabulary rather than mapped onto
+        prov:Agent, so that the core schema is the same for every dataset; an
+        alignment with PROV-O may be added here later without changing the
+        vocabulary used in the generated graphs.""" .
+
+elkg:Timestamp a owl:Class ;
+    rdfs:label "Timestamp" ;
+    rdfs:comment """A point in time at which events occurred, as a node so that
+        it can carry directly-follows edges (an RDF literal cannot be the
+        subject of a triple): shared by the events at that time, or one node
+        per event. The time itself is attached with elkg:value.""" .
+
+elkg:Attribute a owl:Class ;
+    rdfs:label "Attribute" ;
+    rdfs:comment """The *type* of a dataset attribute, meaning one column of the event
+        log, such as the lifecycle transition, a department or the requested
+        amount. Covers event-level and trace-level columns of any datatype.
+        An instance of this class, not a class of its own, so that new datasets
+        add data rather than vocabulary.""" .
+
+elkg:AttributeValue a owl:Class ;
+    rdfs:label "Attribute value" ;
+    rdfs:comment """One value of an attribute, as a node for the same reason as
+        elkg:Timestamp; equal values of one attribute share the node, unless
+        the graph gives each event (or case) a node of its own. Which
+        attribute it belongs to is stated explicitly by elkg:attributeType, so
+        no predicate has to be minted per column. The value itself, with its
+        datatype, is attached with elkg:value.""" .
+
+# --- Structure ----------------------------------------------------------------
+
+elkg:contains a owl:ObjectProperty ;
+    rdfs:label "contains" ;
+    rdfs:comment "Links a case to each of the events belonging to it." ;
+    rdfs:domain elkg:Case ;
+    rdfs:range elkg:Event .
+
+elkg:hasCase a owl:ObjectProperty ;
+    rdfs:label "has case" ;
+    rdfs:comment """Links an event to its case, the inverse of elkg:contains.
+        Redundant for consumers that materialise inverse edges themselves, which
+        is why it can be switched off (the sparsest preset leaves it out).""" ;
+    rdfs:domain elkg:Event ;
+    rdfs:range elkg:Case ;
+    owl:inverseOf elkg:contains .
+
+# --- Node form and literal form -----------------------------------------------
+#
+# Each pair states the same fact. Which one a graph contains depends on the
+# chosen building blocks; the two never share a name, so every property has one
+# range.
+
+elkg:hasActivity a owl:ObjectProperty ;
+    rdfs:label "has activity" ;
+    rdfs:comment """Links an event to the activity node it executed. Use
+        elkg:activityValue where the activity is kept as a plain literal.""" ;
+    rdfs:domain elkg:Event ;
+    rdfs:range elkg:Activity .
+
+elkg:activityValue a owl:DatatypeProperty ;
+    rdfs:label "activity value" ;
+    rdfs:comment """The executed activity as a plain literal on the event, when
+        the activity is not given a node of its own. Always an xsd:string, like
+        the rdfs:label of an activity node. Without activity nodes the graph has
+        no directly-follows edges between activities, so no process map.""" ;
+    rdfs:domain elkg:Event .
+
+elkg:hasResource a owl:ObjectProperty ;
+    rdfs:label "has resource" ;
+    rdfs:comment """Links an event to the resource node that executed it. Use
+        elkg:resourceValue where the resource is kept as a plain literal.""" ;
+    rdfs:domain elkg:Event ;
+    rdfs:range elkg:Resource .
+
+elkg:resourceValue a owl:DatatypeProperty ;
+    rdfs:label "resource value" ;
+    rdfs:comment """The executing resource as a plain literal on the event, when
+        the resource is not given a node of its own. Always an xsd:string, like
+        the rdfs:label of a resource node: a resource id is an identifier, even
+        when it is written as a number.""" ;
+    rdfs:domain elkg:Event .
+
+elkg:hasTimestamp a owl:ObjectProperty ;
+    rdfs:label "has timestamp" ;
+    rdfs:comment """Links an event to its timestamp node. Use
+        elkg:timestampValue where the time is kept as a literal on the event.""" ;
+    rdfs:domain elkg:Event ;
+    rdfs:range elkg:Timestamp .
+
+elkg:timestampValue a owl:DatatypeProperty ;
+    rdfs:label "timestamp value" ;
+    rdfs:comment """The time of an event as a literal, when the timestamp is not
+        given a node of its own. Carries exactly what the timestamp node would
+        carry as elkg:value.""" ;
+    rdfs:domain elkg:Event ;
+    rdfs:range xsd:dateTime .
+
+# --- Dataset attributes -------------------------------------------------------
+
+elkg:hasAttributeValue a owl:ObjectProperty ;
+    rdfs:label "has attribute value" ;
+    rdfs:comment """Links an event or a case to one of its attribute values. The
+        same property for every column, on both levels: the subject is an
+        elkg:Event for event-level columns and an elkg:Case for trace-level
+        columns, which is why no domain is declared. Which attribute is meant is
+        stated by the value node's elkg:attributeType.""" ;
+    rdfs:range elkg:AttributeValue .
+
+elkg:attributeType a owl:ObjectProperty ;
+    rdfs:label "attribute type" ;
+    rdfs:comment """Links an attribute value to the attribute it is a value of.
+        This is what keeps the per-column directly-follows chains apart without
+        a separate predicate per column: a chain only ever connects values of
+        the same attribute type.""" ;
+    rdfs:domain elkg:AttributeValue ;
+    rdfs:range elkg:Attribute .
+
+elkg:value a owl:DatatypeProperty ;
+    rdfs:label "value" ;
+    rdfs:comment """The literal a value node stands for: the point in time of an
+        elkg:Timestamp, or the recorded value of an elkg:AttributeValue. Neither
+        a domain nor a range is declared: it serves both classes, and an
+        attribute's datatype follows its source column.""" .
+
+# --- Order --------------------------------------------------------------------
+
+elkg:directlyFollows a owl:ObjectProperty ;
+    rdfs:label "directly follows" ;
+    rdfs:comment """Links a node to the corresponding node of the next event in
+        the same case. One property across all node levels, so domain and
+        range are deliberately left unrestricted: any single domain would let a
+        reasoner infer that activities, timestamps and attribute values are
+        events too. Node types that may participate: elkg:Event, elkg:Activity,
+        elkg:Timestamp, elkg:Resource and elkg:AttributeValue. Both ends of an
+        edge always have the same type, and for attribute values also the same
+        elkg:attributeType. Note that the chain over resources connects whoever
+        acted next within a case, i.e. it reads as a handover.""" .
+
+elkg:caseFollows a owl:ObjectProperty ;
+    rdfs:label "case follows" ;
+    rdfs:comment """Links a case to the case that started next, ordering the log
+        by the timestamp of each case's first event. Deliberately a separate
+        property from elkg:directlyFollows so that the order between cases is
+        not mistaken for control flow within one.""" ;
+    rdfs:domain elkg:Case ;
+    rdfs:range elkg:Case .

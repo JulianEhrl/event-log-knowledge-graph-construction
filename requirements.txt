@@ -1,0 +1,14 @@
+# Runtime dependencies for the Event Log Knowledge Graph tool.
+#
+# Pinned to exact versions: the documented measurements (triple counts, file
+# sizes, runtimes) depend on them, and so does a test suite that must
+# reproduce them. Two of these packages change behaviour between releases in
+# ways that break the suite: pandas 3.x parses out-of-range dates differently,
+# and streamlit >= 1.6x resolves AppTest paths against the test file rather
+# than the working directory. Developed and measured on Python 3.12.
+
+pm4py==2.7.23.8     # XES/CSV event-log parsing + process-mining utilities
+pandas==2.3.3       # internal tabular event-log representation
+rdflib==7.6.0       # RDF graph construction + Turtle (.ttl) serialisation
+PyYAML==6.0.3       # mapping (de)serialisation
+streamlit==1.50.0   # GUI
